@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AptitudeHub — Practice. Test. Place.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="wrap">
+      <a href="#" class="brand" data-nav="home">
+        <span class="brand-mark">AH</span> AptitudeHub
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-nav="home"><span class="nav-text">Home</span></a>
+        <a href="#" class="nav-link" data-nav="topics"><span class="nav-text">Topics</span></a>
+        <a href="#" class="nav-link" data-nav="companies"><span class="nav-text">Companies</span></a>
+        <a href="#" class="nav-link" data-nav="mock-intro"><span class="nav-text">Mock Test</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HOME VIEW ============ -->
+  <section class="view show" id="view-home">
+    <div class="hero-outer wrap">
+      <div class="hero">
+        <span class="hero-eyebrow"><span class="dot"></span> RANDOMIZED MOCK TESTS · NO SIGN-UP NEEDED</span>
+        <h1>Sharpen your aptitude, <em>one topic at a time.</em></h1>
+        <p class="lead">Practice quantitative, logical and verbal questions topic-by-topic, or jump into a randomly assembled mock test pulled fresh from every topic.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-accent" data-nav="topics">Browse Topics</button>
+          <button class="btn btn-ghost" data-action="start-mock">Start Mock Test →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">Explore</span>
+          <h2>Practice by topic</h2>
+          <p class="section-sub">Every topic is broken into focused subtopics. Pick one and questions load for exactly that skill.</p>
+        </div>
+      </div>
+      <div class="grid grid-4" id="home-topic-grid"></div>
+    </div>
+
+    <div class="section wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">Placement drives</span>
+          <h2>Practice by company</h2>
+          <p class="section-sub">Curated question sets styled after the aptitude rounds of common recruiters. Pick a company to practice the mix it's known for.</p>
+        </div>
+        <button class="btn btn-ghost" data-nav="companies">View all companies →</button>
+      </div>
+      <div class="grid grid-4" id="home-company-grid"></div>
+    </div>
+
+    <div class="section section-alt">
+      <div class="wrap">
+        <div class="stat-strip">
+          <div><div class="num" id="stat-questions">--</div><div class="lbl">Practice questions</div></div>
+          <div><div class="num" id="stat-topics">--</div><div class="lbl">Topics covered</div></div>
+          <div><div class="num" id="stat-subtopics">--</div><div class="lbl">Subtopics</div></div>
+          <div><div class="num">0</div><div class="lbl">Signups required</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOPICS VIEW ============ -->
+  <section class="view" id="view-topics">
+    <div class="section wrap">
+      <a href="#" class="back-link" data-nav="home">← Back to home</a>
+      <div class="section-head">
+        <div>
+          <span class="section-label">All topics</span>
+          <h2>Choose a topic to practice</h2>
+        </div>
+      </div>
+      <div class="grid grid-4" id="topics-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ TOPIC DETAIL (subtopics) VIEW ============ -->
+  <section class="view" id="view-topic-detail">
+    <div class="section wrap">
+      <a href="#" class="back-link" data-nav="topics">← All topics</a>
+      <div class="stepper">
+        <span data-nav="home">Home</span><span class="sep">/</span>
+        <span data-nav="topics">Topics</span><span class="sep">/</span>
+        <span class="current" id="topic-detail-name">—</span>
+      </div>
+      <div class="section-head">
+        <div>
+          <h2 id="topic-detail-title">—</h2>
+          <p class="section-sub" id="topic-detail-desc">—</p>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <span class="section-label">Filter by difficulty</span>
+        <div class="tag-row" id="difficulty-filter-row">
+          <button class="pill selected" data-diff="all">All</button>
+          <button class="pill" data-diff="easy">Easy</button>
+          <button class="pill" data-diff="medium">Medium</button>
+          <button class="pill" data-diff="hard">Hard</button>
+        </div>
+      </div>
+      <div class="grid grid-3" id="subtopic-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE (QUESTION) VIEW ============ -->
+  <section class="view" id="view-practice">
+    <div class="section wrap question-shell">
+      <a href="#" class="back-link" data-nav="topics">← Exit practice</a>
+      <div class="stepper">
+        <span id="practice-topic-label">—</span><span class="sep">/</span>
+        <span class="current" id="practice-subtopic-label">—</span>
+      </div>
+      <span class="no-timer-badge">⏱ No timer · practice at your pace</span>
+      <div class="progress-track"><div class="progress-fill" id="practice-progress" style="width:0%"></div></div>
+
+      <div class="q-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" id="practice-q-count" style="color:var(--ink-faint);font-size:0.85rem;">Question 1 of 5</span>
+          <span class="q-diff medium" id="practice-q-diff">MEDIUM</span>
+        </div>
+        <div class="q-text" id="practice-q-text">Loading question…</div>
+        <div class="options" id="practice-options"></div>
+        <div class="explanation" id="practice-explanation"></div>
+      </div>
+      <div class="q-footer">
+        <span class="mono" style="color:var(--ink-faint);font-size:0.85rem;" id="practice-status">Select an answer</span>
+        <button class="btn btn-primary" id="practice-next" disabled>Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOCK TEST INTRO VIEW ============ -->
+  <section class="view" id="view-mock-intro">
+    <div class="section wrap question-shell">
+      <a href="#" class="back-link" data-nav="home">← Back to home</a>
+      <div class="q-card">
+        <span class="section-label">Mock test</span>
+        <h2 style="margin:8px 0 4px;">A random mix, every time</h2>
+        <p class="section-sub" style="max-width:100%;">Every mock test is randomized on each attempt — choose whether it draws from one topic or the full question bank.</p>
+
+        <div style="margin:22px 0;">
+          <span class="section-label">Candidate details</span>
+          <div class="grid grid-2" style="gap:14px;">
+            <div class="field">
+              <label for="cand-name">Full name</label>
+              <input type="text" id="cand-name" placeholder="e.g. Ananya Sharma" required>
+            </div>
+            <div class="field">
+              <label for="cand-email">Email</label>
+              <input type="email" id="cand-email" placeholder="you@college.edu" required>
+            </div>
+            <div class="field">
+              <label for="cand-division">Division / Branch</label>
+              <input type="text" id="cand-division" placeholder="e.g. CSE-B" required>
+            </div>
+            <div class="field">
+              <label for="cand-roll">Roll number</label>
+              <input type="text" id="cand-roll" placeholder="e.g. 21CS045" required>
+            </div>
+          </div>
+          <p class="mono" id="cand-error" style="color:var(--danger);font-size:0.78rem;margin-top:10px;display:none;">Please fill in all candidate details before starting.</p>
+        </div>
+
+        <div class="field" style="margin:22px 0;">
+          <label for="mock-topic-select">Question source</label>
+          <select id="mock-topic-select">
+            <option value="all">All topics (fully randomized)</option>
+          </select>
+        </div>
+
+        <ul class="instructions-list">
+          <li><span class="num">01</span> <span id="mock-instr-count">10 questions</span>, randomly selected and shuffled on every attempt.</li>
+          <li><span class="num">02</span> 10 minutes on the clock — the timer starts the moment you begin.</li>
+          <li><span class="num">03</span> You can jump between questions using the number grid before submitting.</li>
+          <li><span class="num">04</span> Submitting early or letting the timer hit zero both end the test and show your results.</li>
+        </ul>
+        <div class="checkbox-row">
+          <input type="checkbox" id="mock-ack"> <label for="mock-ack">I understand the questions are randomized on every attempt.</label>
+        </div>
+        <button class="btn btn-primary btn-block" id="mock-begin-btn">Begin randomized mock test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOCK TEST EXAM VIEW ============ -->
+  <section class="view" id="view-mock-exam">
+    <div class="exam-topbar">
+      <div class="wrap">
+        <div class="exam-meta"><span id="exam-candidate-name">MOCK TEST</span> · <span id="exam-answered-count">0</span>/<span id="exam-total-count">10</span> answered</div>
+        <div class="timer" id="exam-timer">10:00</div>
+      </div>
+    </div>
+    <div class="section wrap question-shell">
+      <div class="exam-nav-grid" id="exam-nav-grid"></div>
+      <div class="q-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" id="exam-q-count" style="color:var(--ink-faint);font-size:0.85rem;">Question 1 of 10</span>
+          <span class="q-diff medium" id="exam-q-diff">MEDIUM</span>
+        </div>
+        <div class="q-text" id="exam-q-text">Loading question…</div>
+        <div class="options" id="exam-options"></div>
+      </div>
+      <div class="q-footer">
+        <button class="btn btn-ghost" id="exam-prev">← Previous</button>
+        <button class="btn btn-ghost" id="exam-skip">Skip →</button>
+        <button class="btn btn-primary" id="exam-next">Next →</button>
+      </div>
+      <button class="btn btn-danger btn-block" id="exam-submit" style="margin-top:20px;">Submit mock test</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS VIEW ============ -->
+  <section class="view" id="view-results">
+    <div class="section wrap">
+      <div class="result-panel">
+        <div class="result-panel-inner">
+          <div class="result-hero">
+            <span class="section-label" id="result-kind">PRACTICE RESULT</span>
+            <p class="mono" id="result-candidate" style="color:var(--ink-faint);font-size:0.8rem;margin:4px 0 0;display:none;"></p>
+            <div class="dial">
+              <svg width="220" height="220" viewBox="0 0 220 220">
+                <circle class="dial-track" cx="110" cy="110" r="95"></circle>
+                <circle class="dial-fill" id="dial-fill" cx="110" cy="110" r="95"
+                  stroke-dasharray="597" stroke-dashoffset="597"></circle>
+              </svg>
+              <div class="dial-center">
+                <span class="pct" id="result-pct">0%</span>
+                <span class="lbl">SCORE</span>
+              </div>
+            </div>
+          </div>
+          <div class="result-stats">
+            <div class="result-stat correct"><div class="val" id="result-correct">0</div><div class="lbl">Correct</div></div>
+            <div class="result-stat wrong"><div class="val" id="result-wrong">0</div><div class="lbl">Wrong</div></div>
+            <div class="result-stat"><div class="val" id="result-skipped">0</div><div class="lbl">Skipped</div></div>
+            <div class="result-stat"><div class="val" id="result-time">--</div><div class="lbl">Time used</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <span class="section-label">Where the mistakes were</span>
+        <h2 style="margin-bottom:16px;">Topic-wise breakdown</h2>
+        <div id="result-topic-breakdown"></div>
+      </div>
+
+      <div class="q-card" style="margin-top:28px;" id="tpo-report-card">
+        <span class="section-label">Send to your placement office</span>
+        <h2 style="margin:8px 0 4px;">Report for TPO</h2>
+        <p class="section-sub" style="max-width:100%;">The score summary is emailed to the TPO automatically as soon as this result loads — no button needed.</p>
+        <div class="hero-ctas" style="margin-top:18px;">
+          <button class="btn btn-primary" id="result-download-pdf">⬇ Download PDF report</button>
+        </div>
+        <p class="mono" id="tpo-auto-status" style="color:var(--success);font-size:0.78rem;margin-top:12px;">✓ Report auto-sent to TPO — a pre-filled email opened in your mail app.</p>
+        <p class="mono" style="color:var(--ink-faint);font-size:0.74rem;margin-top:6px;">Note: your browser can only hand this off to your mail app — attach the downloaded PDF there and hit send yourself.</p>
+      </div>
+
+      <div style="margin-top:32px;">
+        <h2 style="margin-bottom:16px;">Review answers</h2>
+        <div id="result-review"></div>
+      </div>
+
+      <div class="hero-ctas" style="margin:28px 0 40px;">
+        <button class="btn btn-primary" id="result-retry">Try again</button>
+        <button class="btn btn-ghost" data-nav="home">Homepage</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPANIES VIEW ============ -->
+  <section class="view" id="view-companies">
+    <div class="section wrap">
+      <a href="#" class="back-link" data-nav="home">← Back to home</a>
+      <div class="section-head">
+        <div>
+          <span class="section-label">Placement drives</span>
+          <h2>Practice by company</h2>
+          <p class="section-sub">Each set mirrors the mix of topics that company's aptitude round is known for.</p>
+        </div>
+      </div>
+      <div class="grid grid-4" id="companies-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPANY DETAIL VIEW ============ -->
+  <section class="view" id="view-company-detail">
+    <div class="section wrap question-shell">
+      <a href="#" class="back-link" data-nav="companies">← All companies</a>
+      <div class="q-card" style="text-align:center;">
+        <div class="company-badge" id="company-detail-badge" style="margin:0 auto 14px;">AA</div>
+        <h2 id="company-detail-name">—</h2>
+        <p class="section-sub" id="company-detail-desc" style="max-width:100%;margin:8px auto 4px;">—</p>
+        <div class="tag-row" id="company-detail-tags" style="justify-content:center;margin:16px 0 8px;"></div>
+        <p class="mono" id="company-detail-count" style="color:var(--ink-faint);font-size:0.85rem;margin:14px 0 22px;">— questions</p>
+        <button class="btn btn-primary btn-block" id="company-detail-start">Start company practice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap footer-row">
+      <div class="brand"><span class="brand-mark">AH</span> AptitudeHub</div>
+      <div class="footer-links">
+        <a href="#" data-nav="topics">Topics</a>
+        <a href="#" data-nav="companies">Companies</a>
+        <a href="#" data-nav="mock-intro">Mock Test</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
